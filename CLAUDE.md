@@ -91,6 +91,9 @@ Episode 3 (Dr. Craig Mann, theology, history and music) added 29 Oct 2026 with t
 Episode 4 (Brother Raphael, the Divine Office) added 13 Nov 2026: cover cropped from a group photo of four monks, and the
 essay's picture (Millet's *The Angelus*) shown through the entry's optional `figure` ({src, alt, caption, after: N}:
 the picture follows paragraph N); "praying, The Angelis" corrected to "praying the Angelus".
+Episode 5 (Matthew Shaddrix, law and theology) added 7 Dec 2026: the book cover of Chesterton's *The Everlasting Man* as a
+narrow `figure` (`width`: 220), and a new optional `note` (HTML, gold box after the essay) carrying the Christendom College
+summer program link; "Western culture, spends" corrected to "Western culture spends".
 
 ## Alumni Christmas Party poll (for the current site)
 
