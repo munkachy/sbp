@@ -23,6 +23,7 @@
   var CHECKOUT = 'https://pay.blackbaud.com/scripts/checkout';
   var PAYMENT_CONFIG = 'b133c14b-575e-4808-8098-d5e77cf9b67d';   // Blackbaud: St. Bernard Preparatory School
   var PHONE = '256-739-6682';
+  var PICKUP = { where: 'the Administration Building', contact: 'Regina', email: 'rgongre@stbernardprep.com', phone: '(256) 739-6682' };
 
   var box = document.getElementById('sbp-ornaments');
   if (!box || box.getAttribute('data-ready')) return;
@@ -101,10 +102,31 @@
     C + ' .or-fine{margin:14px 0 0;color:rgba(252,249,240,.7);font-size:13px;line-height:1.5}',
     C + ' .or-fine a{color:var(--gold)}',
     C + ' .or-msg{margin:0;padding:12px 16px;border-radius:10px;background:#fff1ef;border:1px solid #f0c5bf;color:var(--err);font-weight:600}',
-    C + ' .or-done{padding:34px 28px;border-radius:20px;background:var(--cream);border:1px solid #efe4c2;text-align:center}',
-    C + ' .or-done .or-check{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--navy);color:var(--gold)}',
-    C + ' .or-done h2{font-size:34px;margin:0 0 10px}',
-    C + ' .or-done p{max-width:34rem;margin:0 auto 10px;color:#33485a}'
+    C + ' .or-done{display:grid;gap:18px;padding:30px 28px;border-radius:20px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--gold);box-shadow:0 24px 50px -34px rgba(1,37,61,.7)}',
+    C + ' .or-done:focus{outline:none}',
+    C + ' .or-rc-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}',
+    C + ' .or-rc-head>div:nth-child(2){flex:1 1 220px}',
+    C + ' .or-check{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold)}',
+    C + ' .or-done h2{font-size:32px}',
+    C + ' .or-done .or-eyebrow{margin:0 0 6px}',
+    C + ' .or-rc-paid{display:grid;justify-items:end}',
+    C + ' .or-rc-paid b{font-family:var(--disp);font-weight:400;font-size:34px;color:var(--navy);font-variant-numeric:tabular-nums}',
+    C + ' .or-rc-keep{margin:0;padding:12px 16px;border-radius:10px;background:var(--cream);color:#33485a}',
+    C + ' .or-rc-cols{display:grid;grid-template-columns:1fr;gap:20px}',
+    '@container (min-width:640px){' + C + ' .or-rc-cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}',
+    C + ' .or-rc-lines{display:grid;margin:0}',
+    C + ' .or-rc-lines div{display:grid;grid-template-columns:minmax(6.5em,1fr) minmax(0,max-content);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}',
+    C + ' .or-rc-lines dt{margin:0;color:var(--mute);font-weight:400}',
+    C + ' .or-rc-lines dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}',
+    '@container (max-width:520px){' + C + ' .or-rc-paid{justify-items:start;width:100%}}',
+    C + ' .or-rc-lines .or-rc-total dt,' + C + ' .or-rc-lines .or-rc-total dd{color:var(--navy);font-weight:700}',
+    C + ' .or-rc-ship{align-self:start;padding:16px 18px;border-radius:14px;background:#f5f8fb;border:1px solid var(--line)}',
+    C + ' .or-rc-ship p{margin:0;line-height:1.5}',
+    C + ' .or-rc-ship .or-rc-contact{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);overflow-wrap:break-word}',
+    C + ' .or-done a{color:var(--navy);font-weight:600}',
+    C + ' .or-rc-fine{margin:0;color:var(--mute);font-size:13.5px}',
+    C + ' .or-rc-actions .or-print{width:auto;margin:0;padding:13px 26px;background:var(--navy);color:#fff;box-shadow:none}',
+    '@media print{html.sbp-printing-receipt body *{visibility:hidden!important}html.sbp-printing-receipt ' + C + ' .or-done,html.sbp-printing-receipt ' + C + ' .or-done *{visibility:visible!important}html.sbp-printing-receipt ' + C + ' .or-done{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;padding:0}html.sbp-printing-receipt ' + C + ' .or-rc-actions{display:none!important}}'
   ].join('');
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -146,7 +168,7 @@
             '<button type="button" data-step="1" aria-label="One more">+</button></div>' +
           '<div class="or-opts" role="radiogroup" aria-label="Delivery">' +
             '<label class="or-opt"><input type="radio" name="how" value="ship" checked><b>Ship it to me</b><span>' + dollars(ITEM.shipping) + ' flat for the whole order</span></label>' +
-            '<label class="or-opt"><input type="radio" name="how" value="pickup"><b>Pick up at St. Bernard</b><span>Free · we’ll email you when it’s ready</span></label>' +
+            '<label class="or-opt"><input type="radio" name="how" value="pickup"><b>Pick up at St. Bernard</b><span>Free · at the Administration Building</span></label>' +
           '</div>' +
         '</fieldset>' +
         '<fieldset><legend><span class="n">2</span>About you</legend>' +
@@ -170,9 +192,14 @@
         '</div>' +
       '</form>' +
       '<div class="or-done" id="or-done" role="status" tabindex="-1" hidden>' +
-        '<div class="or-check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-        '<span class="or-eyebrow">Order complete</span><h2>Thank you!</h2><p id="or-done-text"></p>' +
-        '<p>Please keep this page or your card statement as your record. Questions? Call ' + PHONE + '.</p></div>';
+        '<div class="or-rc-head"><div class="or-check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+          '<div><span class="or-eyebrow">Receipt · Order complete</span><h2>Thank you, <span id="or-r-name"></span>!</h2></div>' +
+          '<div class="or-rc-paid"><span class="or-eyebrow">Paid</span><b id="or-r-paid"></b></div></div>' +
+        '<p class="or-rc-keep" id="or-r-next"></p>' +
+        '<p class="or-rc-keep"><strong>Please save or print this page for your records.</strong> We don’t send an email receipt.</p>' +
+        '<div class="or-rc-cols"><dl class="or-rc-lines" id="or-r-lines"></dl><div class="or-rc-ship" id="or-r-ship"></div></div>' +
+        '<p class="or-rc-fine">St. Bernard Abbey &amp; St. Bernard Preparatory School · 1600 St. Bernard Drive SE, Cullman, AL 35055 · ' + PHONE + '. This is a purchase, not a donation, so it is not tax-deductible.</p>' +
+        '<div class="or-rc-actions"><button type="button" class="or-pay or-print" id="or-r-print">Print or save this receipt</button></div></div>';
     wire();
   }
 
@@ -234,15 +261,33 @@
         post('complete', { ref: ref, transaction_id: id }).then(function (j) {
           if (!j._ok) { say(j.error || ('Please call ' + PHONE + '.')); btn.disabled = false; return; }
           f.hidden = true;
-          var n = j.qty + ' ornament' + (j.qty === 1 ? '' : 's');
-          document.getElementById('or-done-text').textContent = 'Your payment of ' + money(parseFloat(j.total)) + ' for ' + n + ' went through. ' +
-            (j.how === 'ship' ? 'We’ll mail your order to the address you gave.' : 'We’ll email you when your order is ready to pick up at St. Bernard.');
-          var d = document.getElementById('or-done'); d.hidden = false; d.focus(); d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          receipt(j);
         }, function () { say('We lost the connection while finishing. Please call ' + PHONE + ' so we can confirm your order. Do not pay again.'); });
       });
       if (checkout.canceled) checkout.canceled.subscribe(function () { btn.disabled = false; btn.querySelector('span').textContent = 'Continue to secure payment'; say(''); });
       return checkout;
     }
+    function receipt(j) {
+      var $ = function (id) { return document.getElementById(id); }, ship = j.how === 'ship';
+      var n = j.qty + ' ornament' + (j.qty === 1 ? '' : 's');
+      $('or-r-name').textContent = (j.name || '').split(' ')[0] || 'friend';
+      $('or-r-paid').textContent = money(parseFloat(j.total));
+      if (ship) $('or-r-next').textContent = 'We’ll mail your ' + n + ' to the address below.';
+      else $('or-r-next').innerHTML = 'Come pick up your ' + esc(n) + ' at <strong>' + esc(PICKUP.where) + '</strong> at St. Bernard. Questions? Contact ' + esc(PICKUP.contact) +
+        ' at <a href="mailto:' + PICKUP.email + '">' + PICKUP.email + '</a> or <a href="tel:+1' + PICKUP.phone.replace(/\D/g, '') + '">' + PICKUP.phone + '</a>.';
+      var d = j.date ? new Date(j.date + 'T12:00:00') : new Date();
+      var lines = [['Order date', d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })], ['Name', j.name], ['Email', j.email],
+        [j.qty + ' × ' + ITEM.name + ' at ' + money(parseFloat(j.price)), money(parseFloat(j.items_total))],
+        [ship ? 'Shipping (flat)' : 'Pick up at St. Bernard', ship ? money(parseFloat(j.shipping)) : 'Free'],
+        ['Total paid by card', money(parseFloat(j.total))], ['Order code', (j.ref || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase()]];
+      $('or-r-lines').innerHTML = lines.map(function (l, i) { return '<div' + (i === lines.length - 2 ? ' class="or-rc-total"' : '') + '><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1] || '') + '</dd></div>'; }).join('');
+      $('or-r-ship').innerHTML = ship && j.ship_to ? '<span class="or-eyebrow">Ship to</span><p>' + j.ship_to.map(esc).join('<br>') + '</p>'
+        : '<span class="or-eyebrow">Pick up at</span><p>Administration Building<br>St. Bernard Abbey &amp; Prep<br>1600 St. Bernard Drive SE<br>Cullman, AL 35055</p>' +
+          '<p class="or-rc-contact">' + esc(PICKUP.contact) + '<br><a href="mailto:' + PICKUP.email + '">' + PICKUP.email.replace('@', '@<wbr>') + '</a><br>' + PICKUP.phone + '</p>';
+      $('or-r-print').onclick = function () { document.documentElement.classList.add('sbp-printing-receipt'); window.print(); setTimeout(function () { document.documentElement.classList.remove('sbp-printing-receipt'); }, 500); };
+      var box2 = $('or-done'); box2.hidden = false; box2.focus({ preventScroll: true }); box2.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
     btn.addEventListener('click', function () {
       say('');
       var bad = Array.prototype.filter.call(f.querySelectorAll('input:not([disabled])'), function (i) { return !i.checkValidity(); });

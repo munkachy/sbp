@@ -85,7 +85,8 @@ The order goes to the betterBB server on the office Mac (`/store/ornaments/start
 `reporting/bbreport/store.py`, config `config/store-ornaments-2026.json`), which sets the amount, captures it once and records it
 in Raiser's Edge (fund 106, event 9 Merchandise). **Live merchant account: real charges.** Price and shipping are in both
 `ITEM` (display) and the betterBB config (charged): change both. Staff see orders at br.taile138aa.ts.net/store-orders;
-the office Mac emails a staff notice and the buyer's confirmation (through the festival mailbox, Google, until Microsoft 365).
+buyers get a printable **receipt on the page** (no email); the office Mac emails a staff notice (through the festival
+mailbox, Google, until Microsoft 365).
 Test locally with a fake `BlackbaudCheckout` and `data-api` / `data-base` attributes on the div pointing at a local server.
 
 ## The Benedictine Beat (podcast, for the current site)
