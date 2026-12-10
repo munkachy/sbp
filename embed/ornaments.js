@@ -52,88 +52,84 @@
     C + ' .sbp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     C + ' .or-eyebrow{display:block;margin:0 0 10px;color:var(--golddk);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}',
     /* product */
-    C + ' .or-top{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;margin:0 0 30px}',
-    '@container (min-width:760px){' + C + ' .or-top{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px}' + C + ' .or-gal{position:sticky;top:20px}}',
+    C + ' .or-top{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;margin:0 0 24px}',
+    '@container (min-width:760px){' + C + ' .or-top{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:34px}}',
     C + ' .or-stage{position:relative;overflow:hidden;border-radius:20px;background:#5a0f1c;aspect-ratio:900/999;box-shadow:0 26px 50px -30px rgba(1,37,61,.9)}',
     C + ' .or-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}',
     C + ' .or-stage img.on{opacity:1}',
     C + ' .or-flip{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(1,37,61,.82);color:#fff;font-size:13.5px;font-weight:600;backdrop-filter:blur(6px)}',
     C + ' .or-flip:hover{background:var(--navy)}',
-    C + ' .or-thumbs{display:flex;gap:10px;margin-top:12px}',
-    C + ' .or-thumb{width:74px;overflow:hidden;border-radius:10px;border:2px solid transparent;opacity:.65;transition:opacity .15s,border-color .15s}',
+    C + ' .or-thumbs{display:flex;gap:8px;margin-top:10px}',
+    C + ' .or-thumb{width:60px;overflow:hidden;border-radius:10px;border:2px solid transparent;opacity:.65;transition:opacity .15s,border-color .15s}',
     C + ' .or-thumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover}',
     C + ' .or-thumb[aria-pressed="true"]{border-color:var(--gold);opacity:1}',
-    C + ' .or-title{font-size:38px;margin:0 0 12px}',
-    C + ' .or-price{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}',
+    C + ' .or-title{font-size:34px;margin:0 0 8px}',
+    C + ' .or-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}',
     C + ' .or-price b{font-family:var(--disp);font-weight:400;font-size:30px;color:var(--navy)}',
     C + ' .or-price span{color:var(--mute);font-size:15px}',
     C + ' .or-blurb{color:#33485a}',
-    C + ' .or-perks{display:grid;gap:8px;margin:18px 0 0;padding:16px 18px;border-radius:14px;background:var(--cream);border:1px solid #efe4c2;font-size:15px}',
+    C + ' .or-perks{display:grid;gap:5px;margin:14px 0 0;padding:11px 14px;border-radius:12px;background:var(--cream);border:1px solid #efe4c2;font-size:14.5px;line-height:1.45}',
     C + ' .or-perks div{display:flex;gap:10px;align-items:flex-start}',
-    C + ' .or-perks i{flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 12px/20px var(--sans);text-align:center;font-style:normal}',
+    C + ' .or-perks i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 11px/18px var(--sans);text-align:center;font-style:normal}',
     /* form */
-    C + ' form{display:grid;gap:22px;margin:0}',
+    C + ' form{display:grid;gap:16px;margin:0}',
+    '@container (min-width:820px){' + C + ' form{grid-template-columns:minmax(0,1fr) 310px;gap:16px 22px;align-items:start}' + C + ' form>fieldset,' + C + ' form>.or-msg{grid-column:1}' + C + ' .or-sum{grid-column:2;grid-row:1/span 5;position:sticky;top:16px}}',
     C + ' form[hidden],' + C + ' [hidden]{display:none!important}',
-    C + ' fieldset{margin:0;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0}',
-    C + ' legend{display:flex;align-items:center;gap:10px;padding:0 6px;margin-left:-6px;font-family:var(--disp);font-size:22px;color:var(--navy)}',
-    C + ' legend .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font:700 14px/1 var(--sans)}',
-    C + ' .or-f{display:grid;gap:6px;margin-top:14px;min-width:0}',
+    C + ' fieldset{margin:0;padding:16px 18px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0}',
+    C + ' legend{display:flex;align-items:center;gap:10px;padding:0 6px;margin-left:-6px;font-family:var(--disp);font-size:20px;color:var(--navy)}',
+    C + ' legend .n{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--navy);color:var(--gold);font:700 14px/1 var(--sans)}',
+    C + ' .or-f{display:grid;gap:4px;margin-top:10px;min-width:0}',
     C + ' .or-f label{font-weight:600;font-size:15px;color:var(--navy)}',
     C + ' .or-f small{color:var(--mute);font-size:13.5px}',
-    C + ' input[type=text],' + C + ' input[type=email],' + C + ' input[type=tel],' + C + ' input[type=number]{width:100%;min-height:50px;margin:0;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16.5px;box-shadow:none}',
+    C + ' input[type=text],' + C + ' input[type=email],' + C + ' input[type=tel],' + C + ' input[type=number]{width:100%;min-height:46px;margin:0;padding:9px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16.5px;box-shadow:none}',
     C + ' input:focus{border-color:var(--navy)}',
     C + ' input.bad{border-color:var(--err);background:#fff7f6}',
     C + ' .or-two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}',
     C + ' .or-three{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:0 14px}',
     '@container (max-width:520px){' + C + ' .or-two{grid-template-columns:1fr}' + C + ' .or-three{grid-template-columns:1fr 1fr}' + C + ' .or-three .or-city{grid-column:1/-1}' + C + ' .or-title{font-size:31px}}',
-    C + ' .or-qty{display:flex;align-items:center;gap:12px;margin-top:14px}',
-    C + ' .or-qty button{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:24px;font-weight:600;line-height:1}',
+    C + ' .or-qty{display:flex;align-items:center;gap:10px;margin-top:8px}',
+    C + ' .or-qty button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:24px;font-weight:600;line-height:1}',
     C + ' .or-qty button:hover{border-color:var(--gold)}',
-    C + ' .or-qty input{max-width:6rem;text-align:center;font-size:20px;font-weight:600}',
-    C + ' .or-item{padding-top:6px}',
-    C + ' .or-item+.or-item{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}',
+    C + ' .or-qty input{max-width:5rem;text-align:center;font-size:19px;font-weight:600}',
+    C + ' .or-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px;align-items:start;padding-top:4px;container:oritem/inline-size}',
+    C + ' .or-pic{display:block;grid-row:span 3;width:76px;height:76px;overflow:hidden;border-radius:12px;background:#eef2f5}',
+    C + ' .or-pic img{display:block;width:100%;height:100%;object-fit:cover}',
+    C + ' .or-item>small{grid-column:2}',
+    C + ' .or-item+.or-item{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}',
     C + ' .or-item-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}',
     C + ' .or-item-h b{color:var(--navy);font-size:17px}',
     C + ' .or-item-h span{color:var(--mute);font-size:14.5px;white-space:nowrap}',
-    C + ' .or-item>small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px}',
-    C + ' .or-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}',
-    '@container (max-width:520px){' + C + ' .or-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}',
-    C + ' .or-size{display:grid;justify-items:center;gap:8px;padding:12px 8px;border:1.5px solid var(--line);border-radius:14px;transition:border-color .15s,background-color .15s}',
+    C + ' .or-item small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}',
+    C + ' .or-sizes{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}',
+    '@container oritem (max-width:560px){' + C + ' .or-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}',   /* 4 across only with room */
+    C + ' .or-size{display:grid;justify-items:center;align-items:center;gap:6px;padding:8px 6px;border:1.5px solid var(--line);border-radius:14px;transition:border-color .15s,background-color .15s}',
     C + ' .or-size.on{border-color:var(--navy);background:#f5f8fb;box-shadow:inset 0 0 0 1px var(--navy)}',
-    C + ' .or-size label{font-family:var(--disp);font-size:22px;line-height:1;color:var(--navy)}',
+    C + ' .or-size label{font-family:var(--disp);font-size:20px;line-height:1;color:var(--navy)}',
     C + ' .or-size .or-qty{margin:0;gap:6px}',
-    C + ' .or-size .or-qty button{width:36px;height:36px;font-size:19px}',
-    C + ' .or-size .or-qty input{width:3.2rem;min-height:40px;padding:6px 4px;font-size:17px}',
+    C + ' .or-size .or-qty button{width:34px;height:34px;font-size:18px}',
+    C + ' .or-size .or-qty input{width:2.8rem;min-height:36px;padding:4px;font-size:17px}',
+    '@container (max-width:520px){' + C + ' .or-item{grid-template-columns:60px minmax(0,1fr);gap:4px 12px}' + C + ' .or-pic{width:60px;height:60px}' + C + ' .or-two.or-names{grid-template-columns:1fr 1fr}}',
     C + ' input[type=number]{-moz-appearance:textfield}',
     C + ' input[type=number]::-webkit-inner-spin-button,' + C + ' input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}',
-    /* the T-shirt */
-    C + ' .or-shirt{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;margin:0 0 30px;padding:22px;border-radius:20px;background:#fff;border:1px solid var(--line)}',
-    '@container (min-width:620px){' + C + ' .or-shirt{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:30px;padding:24px 30px}}',
-    C + ' .or-shirt img{display:block;width:100%;max-width:280px;margin:0 auto}',
-    C + ' .or-shirt h3{font-size:28px;margin:0 0 8px}',
-    C + ' .or-shirt .or-price{margin:0 0 10px}',
-    C + ' .or-shirt .or-price b{font-size:26px}',
-    C + ' .or-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}',
-    C + ' .or-chips span{padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--navy);font-size:13.5px;font-weight:600}',
-    C + ' .or-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}',
+    C + ' .or-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}',
     '@container (max-width:520px){' + C + ' .or-opts{grid-template-columns:1fr}}',
-    C + ' label.or-opt{position:relative;display:grid;gap:3px;padding:16px 16px 16px 48px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background-color .15s}',
+    C + ' label.or-opt{position:relative;display:grid;gap:1px;padding:11px 12px 11px 42px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background-color .15s}',
     C + ' label.or-opt:hover{border-color:var(--gold)}',
-    C + ' label.or-opt input{position:absolute;left:16px;top:19px;width:20px;height:20px;margin:0;accent-color:var(--navy)}',
-    C + ' label.or-opt b{color:var(--navy);font-size:16.5px}',
-    C + ' label.or-opt span{color:var(--mute);font-size:14px}',
+    C + ' label.or-opt input{position:absolute;left:14px;top:14px;width:20px;height:20px;margin:0;accent-color:var(--navy)}',
+    C + ' label.or-opt b{color:var(--navy);font-size:16px}',
+    C + ' label.or-opt span{color:var(--mute);font-size:13.5px}',
     C + ' label.or-opt:has(input:checked){border-color:var(--navy);background:#f5f8fb;box-shadow:inset 0 0 0 1px var(--navy)}',
     /* summary */
-    C + ' .or-sum{padding:22px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 24px 50px -30px rgba(1,37,61,.9)}',
-    C + ' .or-sum h3{color:#fff;font-size:22px;margin:0 0 12px}',
-    C + ' .or-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:rgba(252,249,240,.85);font-variant-numeric:tabular-nums}',
+    C + ' .or-sum{padding:18px 20px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 24px 50px -30px rgba(1,37,61,.9)}',
+    C + ' .or-sum h3{color:#fff;font-size:20px;margin:0 0 8px}',
+    C + ' .or-line{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15.5px;color:rgba(252,249,240,.85);font-variant-numeric:tabular-nums}',
     C + ' .or-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:14px;border-top:1px solid rgba(216,185,92,.45)}',
-    C + ' .or-tot b{font-family:var(--disp);font-weight:400;font-size:34px;color:var(--gold);font-variant-numeric:tabular-nums}',
-    C + ' .or-pay{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:18px;padding:16px 20px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:17px;font-weight:700;transition:transform .15s,box-shadow .15s;box-shadow:0 12px 24px -14px rgba(216,185,92,.9)}',
+    C + ' .or-tot b{font-family:var(--disp);font-weight:400;font-size:32px;color:var(--gold);font-variant-numeric:tabular-nums}',
+    C + ' .or-pay{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:14px;padding:14px 16px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:15.5px;white-space:nowrap;font-weight:700;transition:transform .15s,box-shadow .15s;box-shadow:0 12px 24px -14px rgba(216,185,92,.9)}',
     C + ' .or-pay:hover{transform:translateY(-1px)}',
     C + ' .or-pay[disabled]{opacity:.65;cursor:wait;transform:none}',
     C + ' .or-pay svg{width:18px;height:18px}',
-    C + ' .or-fine{margin:14px 0 0;color:rgba(252,249,240,.7);font-size:13px;line-height:1.5}',
+    C + ' .or-fine{margin:12px 0 0;color:rgba(252,249,240,.7);font-size:13px;line-height:1.5}',
     C + ' .or-fine a{color:var(--gold)}',
     C + ' .or-msg{margin:0;padding:12px 16px;border-radius:10px;background:#fff1ef;border:1px solid #f0c5bf;color:var(--err);font-weight:600}',
     C + ' .or-done{display:grid;gap:18px;padding:30px 28px;border-radius:20px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--gold);box-shadow:0 24px 50px -34px rgba(1,37,61,.7)}',
@@ -193,24 +189,19 @@
         '<div>' +
           '<span class="or-eyebrow">' + esc(ITEM.eyebrow) + '</span>' +
           '<h2 class="or-title">' + esc(ITEM.name) + '</h2>' +
-          '<div class="or-price"><b>' + dollars(ITEM.price) + '</b><span>each · plus ' + dollars(ITEM.shipping) + ' flat shipping per order, or free pick-up</span></div>' +
+          '<div class="or-price"><b>' + dollars(ITEM.price) + '</b><span>each · ' + dollars(ITEM.shipping) + ' flat shipping for the whole order (ornaments and T-shirts together), or free pick-up</span></div>' +
           '<p class="or-blurb">' + esc(ITEM.blurb) + '</p>' +
-          '<div class="or-perks"><div><i>✓</i><span>One ' + dollars(ITEM.shipping) + ' shipping charge for the whole order, ornaments and T-shirts together</span></div>' +
-            '<div><i>✓</i><span>Every purchase supports St. Bernard Abbey and St. Bernard Prep</span></div>' +
+          '<div class="or-perks"><div><i>✓</i><span>Every purchase supports St. Bernard Abbey and St. Bernard Prep</span></div>' +
             '<div><i>✓</i><span>Secure payment by Blackbaud. We never see your card number.</span></div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="or-shirt"><img src="' + url(SHIRT.photo.src) + '" alt="' + esc(SHIRT.photo.alt) + '" loading="lazy">' +
-        '<div><span class="or-eyebrow">Also available</span><h3>' + esc(SHIRT.name) + '</h3>' +
-          '<div class="or-price"><b>' + dollars(SHIRT.price) + '</b><span>each · ships with your ornaments for the same flat ' + dollars(ITEM.shipping) + '</span></div>' +
-          '<p class="or-blurb" style="margin:0">' + esc(SHIRT.blurb) + '</p>' +
-          '<div class="or-chips" aria-label="Sizes">' + SHIRT.sizes.map(function (z) { return '<span>' + z + '</span>'; }).join('') + '</div></div></div>' +
       '<form id="or-form" novalidate>' +
         '<fieldset><legend><span class="n">1</span>Your order</legend>' +
-          '<div class="or-item"><div class="or-item-h"><b><label for="or-qty">' + esc(ITEM.name) + '</label></b><span>' + dollars(ITEM.price) + ' each</span></div>' +
+          '<div class="or-item"><span class="or-pic"><img src="' + url(p[0].src) + '" alt=""></span><div class="or-item-h"><b><label for="or-qty">' + esc(ITEM.name) + '</label></b><span>' + dollars(ITEM.price) + ' each</span></div>' +
           stepper('qty', 'qty', ITEM.max, 1, 'ornaments') + '</div>' +
-          '<div class="or-item" role="group" aria-labelledby="or-shirt-h"><div class="or-item-h"><b id="or-shirt-h">' + esc(SHIRT.name) + '</b><span>' + dollars(SHIRT.price) + ' each</span></div>' +
-          '<small>Choose how many of each size.</small>' +
+          '<div class="or-item" role="group" aria-labelledby="or-shirt-h"><a class="or-pic" href="' + url(SHIRT.photo.src) + '" target="_blank" rel="noopener" title="See a larger photo"><img src="' + url(SHIRT.photo.src) + '" alt="' + esc(SHIRT.photo.alt) + ' (opens a larger photo)" loading="lazy"></a>' +
+          '<div class="or-item-h"><b id="or-shirt-h">' + esc(SHIRT.name) + '</b><span>' + dollars(SHIRT.price) + ' each</span></div>' +
+          '<small>' + esc(SHIRT.blurb) + ' Sizes S–XL: choose how many of each.</small>' +
           '<div class="or-sizes">' + SHIRT.sizes.map(function (z) {
             return '<div class="or-size"><label for="or-' + SHIRT.key + '_' + z + '">' + z + '<span class="sbp-sr"> size</span></label>' + stepper(SHIRT.key + '_' + z, SHIRT.key + '_' + z, SHIRT.max, 0, 'size ' + z + ' T-shirts') + '</div>';
           }).join('') + '</div></div>' +
@@ -220,7 +211,7 @@
           '</div>' +
         '</fieldset>' +
         '<fieldset><legend><span class="n">2</span>About you</legend>' +
-          '<div class="or-two">' + field('first', 'First name', 'type="text" autocomplete="given-name" required') + field('last', 'Last name', 'type="text" autocomplete="family-name" required') + '</div>' +
+          '<div class="or-two or-names">' + field('first', 'First name', 'type="text" autocomplete="given-name" required') + field('last', 'Last name', 'type="text" autocomplete="family-name" required') + '</div>' +
           '<div class="or-two">' + field('email', 'Email', 'type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required', 'For your receipt and order updates.') +
             field('phone', 'Phone', 'type="tel" autocomplete="tel" inputmode="tel" required', 'In case we have a question about delivery.') + '</div>' +
         '</fieldset>' +
