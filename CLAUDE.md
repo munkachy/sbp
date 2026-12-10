@@ -73,10 +73,12 @@ Testimonials: crf 25, `-maxrate 2000k -bufsize 4000k`, aac 96k; still = the name
 Test: open the live page in Playwright, swap the content for the snippet, route the two GitHub URLs to local files,
 and compare the text with the live page.
 
-## Christmas ornament order form (for the current site, Dec 2026)
+## Store order form: Christmas ornament and T-shirt (for the current site, Dec 2026)
 
-`embed/ornaments.js` draws the whole 2026 ornament order form (photos front/back `images/ornament-2026-*.webp`,
-quantity, ship $9 flat per order or free pick-up, buyer details, summary, Blackbaud Checkout pop-up). The CMS page holds only
+`embed/ornaments.js` draws the whole order form: the 2026 ornament (photos front/back `images/ornament-2026-*.webp`),
+the St. Bernard Short Sleeve T (`images/st-bernard-tshirt.webp`, $25, a quantity box per size S/M/L/XL, so a size is
+always chosen; added 10 Dec 2026), ship $9 flat for the whole order or free pick-up, buyer details, summary, Blackbaud
+Checkout pop-up. The CMS page holds only
 
     <div class="sbp" id="sbp-ornaments"><p>Loading the ornament order form… If it doesn't appear, call 256-739-6682.</p></div>
     <script src="https://munkachy.github.io/sbp/embed/ornaments.js" defer></script>
@@ -84,7 +86,7 @@ quantity, ship $9 flat per order or free pick-up, buyer details, summary, Blackb
 The order goes to the betterBB server on the office Mac (`/store/ornaments/start|complete`, munkachy/betterBB
 `reporting/bbreport/store.py`, config `config/store-ornaments-2026.json`), which sets the amount, captures it once and records it
 in Raiser's Edge (fund 106, event 9 Merchandise). **Live merchant account: real charges.** Price and shipping are in both
-`ITEM` (display) and the betterBB config (charged): change both. Staff see orders at br.taile138aa.ts.net/store-orders;
+`ITEM`/`SHIRT` (display) and the betterBB config `items` (charged; field names must match): change both. Staff see orders at br.taile138aa.ts.net/store-orders;
 buyers get a printable **receipt on the page** (no email); the office Mac emails a staff notice (through the festival
 mailbox, Google, until Microsoft 365).
 Test locally with a fake `BlackbaudCheckout` and `data-api` / `data-base` attributes on the div pointing at a local server.

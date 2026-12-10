@@ -1,7 +1,9 @@
-// The 2026 Christmas ornament order form, on a page of the school website (SPRX CMS). The CMS page holds only
+// The St. Bernard store form (2026 Christmas ornament and the St. Bernard T-shirt, sizes S-XL), on a page of the school
+// website (SPRX CMS). The CMS page holds only
 //   <div class="sbp" id="sbp-ornaments"><p>Loading the ornament order form… If it doesn't appear, call 256-739-6682.</p></div>
 //   <script src="https://munkachy.github.io/sbp/embed/ornaments.js" defer></script>
-// and this file draws the form: photos (front and back), quantity, ship or pick up, the buyer's details, a summary.
+// and this file draws the form: the ornament (photos front and back), the T-shirt, quantities (shirts per size, so a
+// size is always chosen), ship or pick up, the buyer's details, a summary, and the receipt once paid.
 //
 // Payment: Blackbaud's own secure pop-up takes the card (St. Bernard Preparatory School merchant account, LIVE: real
 // charges); this page never sees card numbers. The order goes over HTTPS to the development office's betterBB server
@@ -9,16 +11,22 @@
 // captures the payment once, and records it in Raiser's Edge (fund 106, event 9 "Merchandise").
 // Code there: munkachy/betterBB reporting/bbreport/store.py; settings: config/store-ornaments-2026.json.
 //
-// PRICE AND SHIPPING live in BOTH places: ITEM below (what the page shows) and the betterBB config (what is charged).
+// PRICES, SIZES AND SHIPPING live in BOTH places: ITEM and SHIRT below (what the page shows) and the betterBB config
+// "items" (what is charged; the form field names qty, tshirt_S ... must match).
 // To close online sales: set "open": false in the betterBB config (the form then says to call) and/or remove the snippet.
 (function () {
   var ITEM = {
-    name: '2026 Christmas Ornament',
+    name: '2026 Christmas Ornament', unit: 'ornament', units: 'ornaments',
     eyebrow: 'St. Bernard Abbey & Preparatory School',
     blurb: 'Our 2026 keepsake ornament shows the grotto and statue of Our Lady in full color, framed in gold-tone filigree beneath the St. Bernard cross. The back reads “Saint Bernard Abbey and Preparatory School, Cullman, Alabama, 2026.” Each ornament comes in a velvet-lined gift box.',
     price: 25, shipping: 9, max: 50,
     photos: [{ src: 'images/ornament-2026-front.webp', alt: 'The 2026 ornament, front: the grotto with a statue of Our Lady under a cross, in a gold arched frame, in its red velvet gift box', label: 'Front' },
              { src: 'images/ornament-2026-back.webp', alt: 'The 2026 ornament, back: navy panel reading Saint Bernard Abbey and Preparatory School, Cullman, Alabama, 2026', label: 'Back' }]
+  };
+  var SHIRT = {
+    key: 'tshirt', name: 'St. Bernard Short Sleeve T', unit: 'T-shirt', units: 'T-shirts', price: 25, max: 20, sizes: ['S', 'M', 'L', 'XL'],
+    blurb: 'A soft heather tee with ST. BERNARD in gold collegiate letters and “Cullman 1891 Alabama” across the chest.',
+    photo: { src: 'images/st-bernard-tshirt.webp', alt: 'The St. Bernard T-shirt: heather blue-gray, ST. BERNARD in gold block letters, with Cullman 1891 Alabama underneath' }
   };
   var CHECKOUT = 'https://pay.blackbaud.com/scripts/checkout';
   var PAYMENT_CONFIG = 'b133c14b-575e-4808-8098-d5e77cf9b67d';   // Blackbaud: St. Bernard Preparatory School
@@ -41,6 +49,7 @@
     C + ' button::before,' + C + ' button::after{content:none}',
     C + ' button:focus-visible,' + C + ' input:focus-visible,' + C + ' label.or-opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}',
     C + ' img{max-width:100%;margin:0;border-radius:0;box-shadow:none}',
+    C + ' .sbp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     C + ' .or-eyebrow{display:block;margin:0 0 10px;color:var(--golddk);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}',
     /* product */
     C + ' .or-top{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;margin:0 0 30px}',
@@ -81,6 +90,31 @@
     C + ' .or-qty button{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:24px;font-weight:600;line-height:1}',
     C + ' .or-qty button:hover{border-color:var(--gold)}',
     C + ' .or-qty input{max-width:6rem;text-align:center;font-size:20px;font-weight:600}',
+    C + ' .or-item{padding-top:6px}',
+    C + ' .or-item+.or-item{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}',
+    C + ' .or-item-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}',
+    C + ' .or-item-h b{color:var(--navy);font-size:17px}',
+    C + ' .or-item-h span{color:var(--mute);font-size:14.5px;white-space:nowrap}',
+    C + ' .or-item>small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px}',
+    C + ' .or-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}',
+    '@container (max-width:520px){' + C + ' .or-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    C + ' .or-size{display:grid;justify-items:center;gap:8px;padding:12px 8px;border:1.5px solid var(--line);border-radius:14px;transition:border-color .15s,background-color .15s}',
+    C + ' .or-size.on{border-color:var(--navy);background:#f5f8fb;box-shadow:inset 0 0 0 1px var(--navy)}',
+    C + ' .or-size label{font-family:var(--disp);font-size:22px;line-height:1;color:var(--navy)}',
+    C + ' .or-size .or-qty{margin:0;gap:6px}',
+    C + ' .or-size .or-qty button{width:36px;height:36px;font-size:19px}',
+    C + ' .or-size .or-qty input{width:3.2rem;min-height:40px;padding:6px 4px;font-size:17px}',
+    C + ' input[type=number]{-moz-appearance:textfield}',
+    C + ' input[type=number]::-webkit-inner-spin-button,' + C + ' input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}',
+    /* the T-shirt */
+    C + ' .or-shirt{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;margin:0 0 30px;padding:22px;border-radius:20px;background:#fff;border:1px solid var(--line)}',
+    '@container (min-width:620px){' + C + ' .or-shirt{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:30px;padding:24px 30px}}',
+    C + ' .or-shirt img{display:block;width:100%;max-width:280px;margin:0 auto}',
+    C + ' .or-shirt h3{font-size:28px;margin:0 0 8px}',
+    C + ' .or-shirt .or-price{margin:0 0 10px}',
+    C + ' .or-shirt .or-price b{font-size:26px}',
+    C + ' .or-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}',
+    C + ' .or-chips span{padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--navy);font-size:13.5px;font-weight:600}',
     C + ' .or-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}',
     '@container (max-width:520px){' + C + ' .or-opts{grid-template-columns:1fr}}',
     C + ' label.or-opt{position:relative;display:grid;gap:3px;padding:16px 16px 16px 48px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background-color .15s}',
@@ -140,6 +174,12 @@
       '<input id="or-' + id + '" name="' + id + '" ' + attrs + (hint ? ' aria-describedby="or-h-' + id + '"' : '') + '></div>';
   }
 
+  function stepper(id, name, max, value, what) {
+    return '<div class="or-qty"><button type="button" data-step="-1" data-for="' + id + '" aria-label="One fewer ' + what + '">−</button>' +
+      '<input id="or-' + id + '" name="' + name + '" type="number" inputmode="numeric" min="0" max="' + max + '" step="1" value="' + value + '">' +
+      '<button type="button" data-step="1" data-for="' + id + '" aria-label="One more ' + what + '">+</button></div>';
+  }
+
   function draw() {
     if (!document.getElementById('sbp-ornaments-css')) { var st = document.createElement('style'); st.id = 'sbp-ornaments-css'; st.textContent = CSS; document.head.appendChild(st); }
     var p = ITEM.photos;
@@ -155,17 +195,25 @@
           '<h2 class="or-title">' + esc(ITEM.name) + '</h2>' +
           '<div class="or-price"><b>' + dollars(ITEM.price) + '</b><span>each · plus ' + dollars(ITEM.shipping) + ' flat shipping per order, or free pick-up</span></div>' +
           '<p class="or-blurb">' + esc(ITEM.blurb) + '</p>' +
-          '<div class="or-perks"><div><i>✓</i><span>One ' + dollars(ITEM.shipping) + ' shipping charge, however many you order</span></div>' +
+          '<div class="or-perks"><div><i>✓</i><span>One ' + dollars(ITEM.shipping) + ' shipping charge for the whole order, ornaments and T-shirts together</span></div>' +
             '<div><i>✓</i><span>Every purchase supports St. Bernard Abbey and St. Bernard Prep</span></div>' +
             '<div><i>✓</i><span>Secure payment by Blackbaud. We never see your card number.</span></div></div>' +
         '</div>' +
       '</div>' +
+      '<div class="or-shirt"><img src="' + url(SHIRT.photo.src) + '" alt="' + esc(SHIRT.photo.alt) + '" loading="lazy">' +
+        '<div><span class="or-eyebrow">Also available</span><h3>' + esc(SHIRT.name) + '</h3>' +
+          '<div class="or-price"><b>' + dollars(SHIRT.price) + '</b><span>each · ships with your ornaments for the same flat ' + dollars(ITEM.shipping) + '</span></div>' +
+          '<p class="or-blurb" style="margin:0">' + esc(SHIRT.blurb) + '</p>' +
+          '<div class="or-chips" aria-label="Sizes">' + SHIRT.sizes.map(function (z) { return '<span>' + z + '</span>'; }).join('') + '</div></div></div>' +
       '<form id="or-form" novalidate>' +
         '<fieldset><legend><span class="n">1</span>Your order</legend>' +
-          '<div class="or-f"><label for="or-qty">How many ornaments?</label></div>' +
-          '<div class="or-qty"><button type="button" data-step="-1" aria-label="One fewer">−</button>' +
-            '<input id="or-qty" name="qty" type="number" inputmode="numeric" min="1" max="' + ITEM.max + '" step="1" value="1">' +
-            '<button type="button" data-step="1" aria-label="One more">+</button></div>' +
+          '<div class="or-item"><div class="or-item-h"><b><label for="or-qty">' + esc(ITEM.name) + '</label></b><span>' + dollars(ITEM.price) + ' each</span></div>' +
+          stepper('qty', 'qty', ITEM.max, 1, 'ornaments') + '</div>' +
+          '<div class="or-item" role="group" aria-labelledby="or-shirt-h"><div class="or-item-h"><b id="or-shirt-h">' + esc(SHIRT.name) + '</b><span>' + dollars(SHIRT.price) + ' each</span></div>' +
+          '<small>Choose how many of each size.</small>' +
+          '<div class="or-sizes">' + SHIRT.sizes.map(function (z) {
+            return '<div class="or-size"><label for="or-' + SHIRT.key + '_' + z + '">' + z + '<span class="sbp-sr"> size</span></label>' + stepper(SHIRT.key + '_' + z, SHIRT.key + '_' + z, SHIRT.max, 0, 'size ' + z + ' T-shirts') + '</div>';
+          }).join('') + '</div></div>' +
           '<div class="or-opts" role="radiogroup" aria-label="Delivery">' +
             '<label class="or-opt"><input type="radio" name="how" value="ship" checked><b>Ship it to me</b><span>' + dollars(ITEM.shipping) + ' flat for the whole order</span></label>' +
             '<label class="or-opt"><input type="radio" name="how" value="pickup"><b>Pick up at St. Bernard</b><span>Free · at the Administration Building</span></label>' +
@@ -184,7 +232,7 @@
         '</fieldset>' +
         '<p class="or-msg" id="or-msg" role="alert" hidden></p>' +
         '<div class="or-sum"><h3>Order summary</h3>' +
-          '<div class="or-line"><span id="or-l-items"></span><span id="or-l-itot"></span></div>' +
+          '<div id="or-l-items"></div>' +
           '<div class="or-line"><span id="or-l-ship"></span><span id="or-l-stot"></span></div>' +
           '<div class="or-tot"><span>Total</span><b id="or-total"></b></div>' +
           '<button class="or-pay" id="or-pay" type="button">' + lock + '<span>Continue to secure payment</span></button>' +
@@ -215,24 +263,41 @@
     box.querySelector('[data-flip]').addEventListener('click', function () { show(cur ? 0 : 1); });
     Array.prototype.forEach.call(thumbs, function (t) { t.addEventListener('click', function () { show(+t.getAttribute('data-i')); }); });
 
-    function qty() { var n = parseInt(f.qty.value, 10); return isNaN(n) ? 1 : Math.max(1, Math.min(ITEM.max, n)); }
+    function count(input, max) { var n = parseInt(input.value, 10); return isNaN(n) ? 0 : Math.max(0, Math.min(max, n)); }
+    function shirtInputs() { return SHIRT.sizes.map(function (z) { return f[SHIRT.key + '_' + z]; }); }
+    function lines() {   // what the summary shows; the server works out the real amount
+      var out = [], q = count(f.qty, ITEM.max);
+      if (q) out.push({ label: q + ' × ' + (q === 1 ? ITEM.unit : ITEM.units), total: q * ITEM.price });
+      SHIRT.sizes.forEach(function (z) {
+        var n = count(f[SHIRT.key + '_' + z], SHIRT.max);
+        if (n) out.push({ label: n + ' × ' + (n === 1 ? SHIRT.unit : SHIRT.units) + ', size ' + z, total: n * SHIRT.price });
+      });
+      return out;
+    }
     function how() { return f.querySelector('input[name=how]:checked').value; }
     function say(t) { msg.textContent = t || ''; msg.hidden = !t; if (t) msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     function update() {
-      var q = qty(), ship = how() === 'ship', s = ship ? ITEM.shipping : 0;
-      document.getElementById('or-l-items').textContent = q + ' × ornament at ' + money(ITEM.price);
-      document.getElementById('or-l-itot').textContent = money(q * ITEM.price);
+      var ls = lines(), ship = how() === 'ship', s = ship ? ITEM.shipping : 0, sub = 0;
+      ls.forEach(function (l) { sub += l.total; });
+      document.getElementById('or-l-items').innerHTML = ls.length ? ls.map(function (l) { return '<div class="or-line"><span>' + esc(l.label) + '</span><span>' + money(l.total) + '</span></div>'; }).join('')
+        : '<div class="or-line"><span>Nothing chosen yet</span><span>' + money(0) + '</span></div>';
+      shirtInputs().forEach(function (i) { i.closest('.or-size').classList.toggle('on', count(i, SHIRT.max) > 0); });
       document.getElementById('or-l-ship').textContent = ship ? 'Shipping (flat)' : 'Pick up at St. Bernard';
       document.getElementById('or-l-stot').textContent = ship ? money(s) : 'Free';
-      document.getElementById('or-total').textContent = money(q * ITEM.price + s);
+      document.getElementById('or-total').textContent = money(ls.length ? sub + s : 0);
       var shipBox = document.getElementById('or-ship');
       shipBox.hidden = !ship;
       Array.prototype.forEach.call(shipBox.querySelectorAll('input'), function (i) { i.disabled = !ship; });
     }
     Array.prototype.forEach.call(box.querySelectorAll('[data-step]'), function (b) {
-      b.addEventListener('click', function () { f.qty.value = Math.max(1, Math.min(ITEM.max, qty() + (+b.getAttribute('data-step')))); update(); });
+      b.addEventListener('click', function () {
+        var input = document.getElementById('or-' + b.getAttribute('data-for')), max = +input.max;
+        input.value = Math.max(0, Math.min(max, count(input, max) + (+b.getAttribute('data-step')))); update();
+      });
     });
-    f.qty.addEventListener('blur', function () { f.qty.value = qty(); update(); });
+    Array.prototype.forEach.call(f.querySelectorAll('input[type=number]'), function (i) {
+      i.addEventListener('blur', function () { i.value = count(i, +i.max); update(); });
+    });
     f.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('bad'); update(); });
     f.addEventListener('change', update);
     // Bloomin' lesson: people type their email into the address box. Say so as they type.
@@ -269,18 +334,18 @@
     }
     function receipt(j) {
       var $ = function (id) { return document.getElementById(id); }, ship = j.how === 'ship';
-      var n = j.qty + ' ornament' + (j.qty === 1 ? '' : 's');
+      var n = 'order';
       $('or-r-name').textContent = (j.name || '').split(' ')[0] || 'friend';
       $('or-r-paid').textContent = money(parseFloat(j.total));
       if (ship) $('or-r-next').textContent = 'We’ll mail your ' + n + ' to the address below.';
       else $('or-r-next').innerHTML = 'Come pick up your ' + esc(n) + ' at <strong>' + esc(PICKUP.where) + '</strong> at St. Bernard. Questions? Contact ' + esc(PICKUP.contact) +
         ' at <a href="mailto:' + PICKUP.email + '">' + PICKUP.email + '</a> or <a href="tel:+1' + PICKUP.phone.replace(/\D/g, '') + '">' + PICKUP.phone + '</a>.';
       var d = j.date ? new Date(j.date + 'T12:00:00') : new Date();
-      var lines = [['Order date', d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })], ['Name', j.name], ['Email', j.email],
-        [j.qty + ' × ' + ITEM.name + ' at ' + money(parseFloat(j.price)), money(parseFloat(j.items_total))],
+      var rows = [['Order date', d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })], ['Name', j.name], ['Email', j.email]]
+        .concat((j.lines || []).map(function (l) { return [l.qty + ' × ' + l.name + (l.size ? ', size ' + l.size : '') + ' at ' + money(parseFloat(l.price)), money(parseFloat(l.total))]; })).concat([
         [ship ? 'Shipping (flat)' : 'Pick up at St. Bernard', ship ? money(parseFloat(j.shipping)) : 'Free'],
-        ['Total paid by card', money(parseFloat(j.total))], ['Order code', (j.ref || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase()]];
-      $('or-r-lines').innerHTML = lines.map(function (l, i) { return '<div' + (i === lines.length - 2 ? ' class="or-rc-total"' : '') + '><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1] || '') + '</dd></div>'; }).join('');
+        ['Total paid by card', money(parseFloat(j.total))], ['Order code', (j.ref || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase()]]);
+      $('or-r-lines').innerHTML = rows.map(function (l, i) { return '<div' + (i === rows.length - 2 ? ' class="or-rc-total"' : '') + '><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1] || '') + '</dd></div>'; }).join('');
       $('or-r-ship').innerHTML = ship && j.ship_to ? '<span class="or-eyebrow">Ship to</span><p>' + j.ship_to.map(esc).join('<br>') + '</p>'
         : '<span class="or-eyebrow">Pick up at</span><p>Administration Building<br>St. Bernard Abbey &amp; Prep<br>1600 St. Bernard Drive SE<br>Cullman, AL 35055</p>' +
           '<p class="or-rc-contact">' + esc(PICKUP.contact) + '<br><a href="mailto:' + PICKUP.email + '">' + PICKUP.email.replace('@', '@<wbr>') + '</a><br>' + PICKUP.phone + '</p>';
@@ -293,6 +358,9 @@
       var bad = Array.prototype.filter.call(f.querySelectorAll('input:not([disabled])'), function (i) { return !i.checkValidity(); });
       Array.prototype.forEach.call(bad, function (i) { i.classList.add('bad'); });
       if (bad.length) { bad[0].focus(); bad[0].reportValidity(); return; }
+      if (!lines().length) { say('Please choose at least one ornament or T-shirt.'); return; }
+      var shirts = 0; shirtInputs().forEach(function (i) { shirts += count(i, SHIRT.max); });
+      if (shirts > SHIRT.max) { say('Please choose at most ' + SHIRT.max + ' T-shirts, or call ' + PHONE + ' for a larger order.'); return; }
       btn.disabled = true;
       loadCheckout(function (ok) {
         if (!ok) { offline(); return; }
