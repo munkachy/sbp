@@ -15,7 +15,7 @@ now and at the domain root later (the one exception is `404.html`, see "Going li
 | `images/` | Photos, re-saved from the originals on stbernardprep.com (`/userfiles/bernardpsmvc/images/...`); `og.jpg` is the picture shown when the link is shared |
 | `video/` | `hero-720.mp4` / `hero-1080.mp4` (28 s loop, no sound), `tour-720.mp4` / `tour-1080.mp4` (the 6-minute "Heart of St. Bernard Prep" virtual tour). The **current** site's home page also plays `hero-1080.mp4` (background montage) and `tour-1080.mp4` (Virtual Tour "Play Video") from here, in place of Vimeo (29 Oct 2026), so keep these paths |
 | `robots.txt`, `sitemap.xml`, `404.html` | See "Going live" |
-| `embed/` | Sections of the **current** site served from here: the calendar (see "Calendar") and the tuition page (see "Sections") |
+| `embed/` | Sections of the **current** site served from here: the calendar (see "Calendar") and the tuition page (see "Sections"), the faculty directory (see "Faculty directory") |
 | `new/` | **The proposed new design** (its `index.html` is sealed too) (https://munkachy.github.io/sbp/new/): `index.html`, `new.css`, `new.js`, sharing `../images`, `../video` and `../assets/fonts.css`. Photos for it are `images/n-*.jpg`, re-saved from the school's inner pages. Every fact on it comes from stbernardprep.com pages; keep it that way |
 
 ## The new design's look (`new/`, Nov 2026)
@@ -90,6 +90,24 @@ in Raiser's Edge (fund 106, event 9 Merchandise). **Live merchant account: real 
 buyers get a printable **receipt on the page** (no email); the office Mac emails a staff notice (through the festival
 mailbox, Google, until Microsoft 365).
 Test locally with a fake `BlackbaudCheckout` and `data-api` / `data-base` attributes on the div pointing at a local server.
+
+## Faculty directory (for the current site, Dec 2026)
+
+`embed/faculty.js` draws www.stbernardprep.com/about/faculty-directory: arched photo cards and the profile panel from the
+right, measured from the CMS's own staff directory, which it replaces. The CMS page holds only
+
+    <div class="sbp" id="sbp-faculty"><p>Loading the faculty directory… If it doesn’t appear, call 256-739-6682.</p></div>
+    <script src="https://munkachy.github.io/sbp/embed/faculty.js" defer></script>
+
+**The people are the list at the top of the file**, one line each, shown in that order (alphabetical by last name). Text was
+taken from the CMS on 14 Dec 2026. `?staff=SLUG` opens a profile (the panel's share button makes that link).
+**New photos:** put them in a folder outside the repo, then `python3 tools/faculty.py FOLDER` lists who gets which photo
+and `--write` saves them to `images/faculty/` (SLUG.jpg 900 px, SLUG-s.jpg 500 px, no camera data). Only a first and last name in the
+file name match by themselves; settle the rest with `FILE --for SLUG --write`. A new person needs a line in the list first.
+A public Drive folder's files can be listed at `drive.google.com/embeddedfolderview?id=ID` and fetched with curl.
+The cards show the top of the photo, which suits the Nov 2026 portraits (4:5, from the school's Drive folder).
+Test: Playwright on the live page, remove `.staff-grid`, put the snippet into `.content-wrap .secondLvlCss`, and route
+`munkachy.github.io/sbp/` to the local files.
 
 ## The Benedictine Beat (podcast, for the current site)
 
