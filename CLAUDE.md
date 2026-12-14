@@ -106,8 +106,9 @@ and `--write` saves them to `images/faculty/` (SLUG.jpg 900 px, SLUG-s.jpg 500 p
 file name match by themselves; settle the rest with `FILE --for SLUG --write`. A new person needs a line in the list first.
 A public Drive folder's files can be listed at `drive.google.com/embeddedfolderview?id=ID` and fetched with curl.
 The cards show the top of the photo, which suits the Nov 2026 portraits (4:5, from the school's Drive folder).
-Test: Playwright on the live page, remove `.staff-grid`, put the snippet into `.content-wrap .secondLvlCss`, and route
-`munkachy.github.io/sbp/` to the local files.
+In place on the live page since 14 Dec 2026. Not listed yet, photos in the Drive folder: Shelly Hodo; "Ysabel Layug" and
+"Michelle Scott" may be Ysabel Nguyen and Michelle Rowe (ask).
+Test: Playwright on the live page, routing `munkachy.github.io/sbp/` to the local files.
 
 ## The Benedictine Beat (podcast, for the current site)
 
