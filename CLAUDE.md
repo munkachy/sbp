@@ -108,6 +108,8 @@ A public Drive folder's files can be listed at `drive.google.com/embeddedfolderv
 The cards show the top of the photo, which suits the Nov 2026 portraits (4:5, from the school's Drive folder).
 In place on the live page since 14 Dec 2026. Not listed yet, photos in the Drive folder: Shelly Hodo; "Ysabel Layug" and
 "Michelle Scott" may be Ysabel Nguyen and Michelle Rowe (ask).
+Waiting for photos from Mr. Farley (15 Dec 2026): Betty Hauk (counselor, replaced Phuong Nguyen), Mark Stevens (Athletic Director),
+Fr. John O'Donnell (chaplain, replaced Abbot Cletus). Titles, emails and bios for them are not known yet.
 Test: Playwright on the live page, routing `munkachy.github.io/sbp/` to the local files.
 
 ## The Benedictine Beat (podcast, for the current site)
